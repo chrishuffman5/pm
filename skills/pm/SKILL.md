@@ -3,7 +3,7 @@ name: pm
 description: "Manage a software project as a file-based Rally tree — CLAUDE.md files under the repo's pm/E<NNN>/ (Epic → Feature → User Story → Task). Three invocations: `/pm init` scaffolds a new pm/ tree from a brief (PLAN.md + epic charter + feature/story/task folders); `/pm plan` refines an existing tree (split stories, fix dependencies, re-phase, groom the backlog, re-prioritize, sharpen acceptance criteria); `/pm` executes it (act as PM for a feature, claim a user story, run tasks, tick acceptance criteria, drive git-worktree-per-story, delegate to worker agents, log status, surface blockers). Use it for anything touching a pm/E<NNN> tree or epics/features/stories/tasks-kept-as-files: \"scaffold the PM tree\", \"groom the backlog\", \"act as pm for F1xxx\", \"claim a story\", \"tick the checkboxes\". Not for generic or agile project planning, personal to-do lists, status reports, external PM tools (Jira/Trello/Linear), or code scaffolding (`npm init`, app generators)."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   source: https://github.com/chrishuffman5/pm
   homepage: https://chrishuffman5.github.io/pm/
   author: Christopher Huffman
@@ -133,8 +133,8 @@ Assumptions:
    b. Create the worktree + branch (references/worktree.md).
    c. Read the story's **Model:** line and spawn the Worker on that model — pass it as the
       Agent tool's `model` parameter. Claude Code's Agent tool takes the family alias, so map
-      claude-sonnet-5-5 → `sonnet`, claude-opus-5-5 → `opus`, claude-fable-5-1 → `fable`
-      (and any older Sonnet/Opus ID on a not-yet-done story to the same family alias). If the
+      claude-haiku-5-5 → `haiku`, claude-sonnet-5-5 → `sonnet`, claude-opus-5-5 → `opus`,
+      claude-fable-5-2 → `fable` (and any older Haiku/Sonnet/Opus/Fable ID on a not-yet-done story to the same family alias). If the
       story has no Model: line, default to claude-sonnet-5-5. The model is chosen per story at plan
       time (`pm init` or `pm plan`) precisely so the PM doesn't have to judge complexity at spawn
       time — honor it. Spawn via the Agent tool (or SendMessage if continuing a named worker).
