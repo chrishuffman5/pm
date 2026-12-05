@@ -1,5 +1,16 @@
 # pm — Rally-style PM tree plugin
 
+## Install
+
+```bash
+claude plugin marketplace add chrishuffman5/pm
+claude plugin install pm@pm --scope user
+```
+
+Restart Claude Code; the skill then activates automatically on its trigger phrases, or invoke it directly as `/pm`, `/pm init`, or `/pm plan`.
+
+## What it is
+
 > 📊 **[Live example dashboard →](https://chrishuffman5.github.io/pm/)** — a worked PM tree, rendered by the skill's own tooling, showing how `pm` plans and executes project development. (The example tree under [`example/`](example/) documents how this very skill was built.)
 
 A Claude Code plugin with a single **`pm`** skill for working a **Rally hierarchy** (Epic → Feature → User Story → Task) stored as a tree of `CLAUDE.md` files under `pm/E<NNN>/`. The skill has **three modes**, selected by the first token of the invocation (or inferred from intent).
@@ -18,7 +29,7 @@ The `init` and `plan` workflows are **reference prompts** (`references/init.md`,
 
 ### The `Model:` contract
 
-Each story's `CLAUDE.md` carries a `**Model:**` line (`claude-sonnet-5-5` by default, `claude-opus-5-5` for architectural / ambiguous / algorithmic / cross-cutting / security-sensitive work, and `claude-fable-5-1` reserved for the rare foundational, hard-to-reverse, or open-ended-correctness story). `init` mode assigns it at scaffold time, `plan` mode re-evaluates it, and `execute` mode reads it to decide which model to spawn each Worker on. Picking the model is a planning decision, not a spawn-time guess.
+Each story's `CLAUDE.md` carries a `**Model:**` line (`claude-sonnet-5-5` by default, `claude-opus-5-5` for architectural / ambiguous / algorithmic / cross-cutting / security-sensitive work, and `claude-fable-5-2` reserved for the rare foundational, hard-to-reverse, or open-ended-correctness story, and `claude-haiku-5-5` for purely mechanical ones). `init` mode assigns it at scaffold time, `plan` mode re-evaluates it, and `execute` mode reads it to decide which model to spawn each Worker on. Picking the model is a planning decision, not a spawn-time guess.
 
 ### Status log & timestamps
 
@@ -48,15 +59,6 @@ skills/
 ```
 
 `SKILL.md` reads the first token of the request and routes to `references/init.md` or `references/plan.md`, or stays in execute mode. `references/tree-structure.md` is the single source of truth for the templates; `init` mode seeds them into a target repo's charter, and `plan`/`execute` read the seeded copy from there.
-
-## Install
-
-```bash
-claude plugin marketplace add chrishuffman5/pm
-claude plugin install pm@pm --scope user
-```
-
-Restart Claude Code; the skills then activate automatically on their trigger phrases.
 
 ## License
 

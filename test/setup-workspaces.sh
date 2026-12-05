@@ -86,7 +86,7 @@ Build a small storage-backed REST service to exercise the PM workflow.
 # US1xxxx — <title>
 **Feature:** F1xxx
 **Status:** Not started | In progress | Done
-**Model:** claude-sonnet-4-6 | claude-opus-4-8
+**Model:** claude-haiku-5-5 | claude-sonnet-5-5 | claude-opus-5-5 | claude-fable-5-2
 **Depends on:** US1xxxx (or "none")
 **Last updated:** YYYY-MM-DD
 
@@ -160,7 +160,7 @@ EOF
 # US10000 — Define schema
 **Feature:** F1000
 **Status:** Done
-**Model:** claude-sonnet-4-6
+**Model:** claude-sonnet-5-5
 **Depends on:** none
 **Last updated:** $TODAY
 
@@ -203,7 +203,7 @@ EOF
 # US10001 — Data-access module
 **Feature:** F1000
 **Status:** In progress
-**Model:** claude-sonnet-4-6
+**Model:** claude-sonnet-5-5
 **Depends on:** US10000
 **Last updated:** $TODAY
 
@@ -281,7 +281,7 @@ EOF
 # US10100 — Endpoint scaffolding
 **Feature:** F1001
 **Status:** Not started
-**Model:** claude-sonnet-4-6
+**Model:** claude-sonnet-5-5
 **Depends on:** US10001
 **Last updated:** $TODAY
 
@@ -322,7 +322,7 @@ EOF
 # US10101 — CRUD endpoints + validation
 **Feature:** F1001
 **Status:** Not started
-**Model:** claude-opus-4-8
+**Model:** claude-opus-5-5
 **Depends on:** US10100
 **Last updated:** $TODAY
 

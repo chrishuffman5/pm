@@ -50,16 +50,16 @@ Don't invent domain facts to fill gaps. If a feature's scope is genuinely unclea
 
 6. Install the helper scripts and run the HTML tracker generator (see "HTML tracker" below).
 
-7. Verify (see "Verify the tree" below) and report — including which stories you put on Opus or Fable.
+7. Verify (see "Verify the tree" below) and report — including which stories you moved off the Sonnet default (Haiku, Opus, or Fable).
 ```
 
 Scaffolding a large tree is a lot of nearly-identical file writes. That's expected — the value is in getting the *content* (scope, ACs, dependencies, model assignment) right, not in the mechanics. Work feature-by-feature so a partially-built tree is still internally consistent.
 
 ## Model assignment — call out the right model per story
 
-Each story's `**Model:**` line tells the `pm` skill which model to spawn its Worker on. Default to **`claude-sonnet-5-5`**; bump to **`claude-opus-5-5`** for stories with architectural decisions, ambiguous acceptance criteria, algorithmic/scoring logic, cross-cutting changes, or security-sensitive work. Reserve **`claude-fable-5-1`** for the rare story that clears the Opus bar *and* is foundational and hard to reverse, an open-ended correctness problem, or long-horizon high-coupling work. The task `Effort:` ratings are a good proxy — mostly S/M → Sonnet, several L or a foundational story → Opus, Fable only when a Fable criterion clearly applies. Full rationale and the heuristic are in `references/tree-structure.md`.
+Each story's `**Model:**` line tells the `pm` skill which model to spawn its Worker on. Default to **`claude-sonnet-5-5`**; bump to **`claude-opus-5-5`** for stories with architectural decisions, ambiguous acceptance criteria, algorithmic/scoring logic, cross-cutting changes, or security-sensitive work. Reserve **`claude-fable-5-2`** for the rare story that clears the Opus bar *and* is foundational and hard to reverse, an open-ended correctness problem, or long-horizon high-coupling work. Drop to **`claude-haiku-5-5`** only for purely mechanical stories — every task `Effort: S`, fully specified, no judgment (docs, config, renames, boilerplate). The task `Effort:` ratings are a good proxy — all S and mechanical → Haiku, mostly S/M → Sonnet, several L or a foundational story → Opus, Fable only when a Fable criterion clearly applies. Full rationale and the heuristic are in `references/tree-structure.md`.
 
-Bias toward the Sonnet default — the model isn't load-bearing for correctness (a story that turns out harder than expected can be re-run one tier up), so reserve Opus for stories that genuinely need the extra reasoning and Fable for the few where Opus leaves too little margin. **After scaffolding, list the stories you bumped to Opus, and each Fable story with the criterion it meets,** so the user can sanity-check the calls in one place.
+Bias toward the Sonnet default — the model isn't load-bearing for correctness (a story that turns out harder than expected can be re-run one tier up), so reserve Opus for stories that genuinely need the extra reasoning and Fable for the few where Opus leaves too little margin. **After scaffolding, list the stories you dropped to Haiku or bumped to Opus, and each Fable story with the criterion it meets,** so the user can sanity-check the calls in one place.
 
 ## HTML tracker
 
