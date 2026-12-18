@@ -12,7 +12,8 @@
     2. Bumps **Last updated:** to today.
     3. Appends a timestamped entry to the node's "## Status log" (creating the section if
        absent) so the file carries a full history: Created -> In progress -> (intermediate) ->
-       Done. An optional -Note records why the transition happened.
+       Done. An optional -Note records why the transition happened. For a story, the status on
+       its line in the feature charter ("- US1xxxx — title — Status: X") changes with it.
     4. Regenerates the HTML tracker (unless -NoHtml) so the sibling .html and the parent
        rollups reflect the new state immediately.
 
@@ -87,9 +88,12 @@ else { $lines.Insert($statusIdx + 1, "**Last updated:** $today") }
 
 # --- 3. Append a "## Status log" entry ---
 $entry = if ($Note) { "- $stamp — $Status — $Note" } else { "- $stamp — $Status" }
+# Skip headings inside code fences: the epic charter shows the templates, "## Status log" included.
 $logIdx = -1
+$fenced = $false
 for ($i = 0; $i -lt $lines.Count; $i++) {
-    if ($lines[$i] -match '^##\s+Status log\s*$') { $logIdx = $i; break }
+    if ($lines[$i] -match '^```') { $fenced = -not $fenced }
+    elseif (-not $fenced -and $lines[$i] -match '^##\s+Status log\s*$') { $logIdx = $i; break }
 }
 if ($logIdx -ge 0) {
     # Insert after the last consecutive bullet in the existing log section.
@@ -111,6 +115,15 @@ else {
 [System.IO.File]::WriteAllText($claude, ($lines -join $nl), [System.Text.UTF8Encoding]::new($false))
 Write-Host "Status: '$prevStatus' -> '$Status'  ($stamp)" -ForegroundColor Yellow
 Write-Host "  $claude"
+
+# --- Keep the story's line in the feature charter ("- US1xxxx — title — Status: X") in step ---
+$id = Split-Path -Leaf (Split-Path -Parent $claude)
+$charter = Join-Path (Split-Path -Parent (Split-Path -Parent $claude)) 'CLAUDE.md'
+if ($id -match '^US\d+$' -and (Test-Path -LiteralPath $charter)) {
+    $old = [System.IO.File]::ReadAllText($charter)
+    $new = [regex]::Replace($old, "(?m)^(- $id\b.* Status: )[^\r\n]*", { param($m) $m.Groups[1].Value + $Status })
+    if ($new -cne $old) { [System.IO.File]::WriteAllText($charter, $new, [System.Text.UTF8Encoding]::new($false)) }
+}
 
 # --- 4. Regenerate the HTML tracker ---
 if (-not $NoHtml) {
